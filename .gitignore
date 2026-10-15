@@ -1,0 +1,27 @@
+# Runtime / generated
+data/
+logs/
+uploads/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite
+*.sqlite3
+# Excepción: evidencia forense estática (no es una BD en runtime, ver CLAUDE.md S7.1)
+!evidence/forensic/*.sqlite
+
+# Python env
+.env
+.venv
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local-only (no subir)
+CLAUDE.md
+graphify-out/
