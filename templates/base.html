@@ -38,7 +38,7 @@
   <!-- highlight.js (syntax highlighting) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css" />
 
-  <link rel="stylesheet" href="http://{{ request.host }}/static/css/style.css?v=11" />
+  <link rel="stylesheet" href="http://{{ request.host }}/static/css/style.css?v=12" />
 
   <!-- Inject saved theme before render to avoid flash -->
   <script>
@@ -376,10 +376,12 @@
             </button>
             <div class="sidebar-cat-items" id="cat-{{ cat | lower | replace(' ', '_') }}">
               {% for l in labs_in_cat %}
-              <a href="/lab/{{ l.id }}"
-                 class="sidebar-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition {% if current_lab_id == l.id %}active{% endif %}">
+              {% set _lab_done = is_progress_user and l.id in completed_lab_ids %}
+              <a href="/lab/{{ l.id }}" data-lab-id="{{ l.id }}"
+                 class="sidebar-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition {% if current_lab_id == l.id %}active{% endif %} {% if _lab_done %}sidebar-item--done{% endif %}">
                 <i class="ph {{ sidebar_icons.get(l.id, 'ph-shield') }} text-base flex-shrink-0 opacity-70"></i>
                 <span class="truncate text-xs leading-snug" data-i18n="lab_title_{{ l.id }}">{{ l.title }}</span>
+                <i class="ph-bold ph-check-circle sidebar-done-icon ml-auto flex-shrink-0 text-sm" title="Lab completado"></i>
               </a>
               {% endfor %}
             </div>

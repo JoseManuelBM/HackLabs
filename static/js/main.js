@@ -1842,6 +1842,11 @@ function _updateProgressUI(data) {
   }
 }
 
+function _setSidebarLabDone(labId, done) {
+  const item = document.querySelector('.sidebar-item[data-lab-id="' + labId + '"]');
+  if (item) item.classList.toggle('sidebar-item--done', done);
+}
+
 function submitLabFlag(labId) {
   const btn = document.getElementById('lab-complete-btn');
   const input = document.getElementById('lab-flag-input');
@@ -1872,6 +1877,7 @@ function submitLabFlag(labId) {
       input.disabled = false;
       input.value = '';
       _updateProgressUI(data);
+      _setSidebarLabDone(labId, false);
       showToast('Lab desmarcado. Puedes volver a explotarlo');
     })
     .catch(() => {});
@@ -1913,6 +1919,7 @@ function submitLabFlag(labId) {
     input.disabled = true;
     input.value = flag;
     _updateProgressUI(data);
+    _setSidebarLabDone(labId, true);
     if (done) {
       playProgressUnlockSequence(data, 'Flag correcta. Lab completado');
     } else {

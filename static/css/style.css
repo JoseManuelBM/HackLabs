@@ -93,6 +93,17 @@ pre, code { font-family: 'JetBrains Mono', monospace; }
 .sidebar-item.active i { color: var(--hl-primary); opacity: 1 !important; }
 .sidebar-item:hover  i { color: var(--hl-primary); opacity: 1 !important; }
 
+/* Completed lab: green text + check icon (only rendered for logged-in accounts) */
+.sidebar-done-icon { display: none; }
+.sidebar-item--done .sidebar-done-icon { display: inline-block; color: #22c55e !important; opacity: 1 !important; }
+.sidebar-item--done,
+.dark .sidebar-item--done,
+.sidebar-item--done.active,
+.dark .sidebar-item--done.active { color: #22c55e; }
+.sidebar-item--done i { color: #22c55e; opacity: 1 !important; }
+.sidebar-item--done.active,
+.sidebar-item--done:hover { border-left-color: #22c55e; }
+
 /* ── Sidebar category toggle ── */
 .sidebar-cat-toggle {
   background: transparent;
